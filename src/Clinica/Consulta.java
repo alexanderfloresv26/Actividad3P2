@@ -7,42 +7,42 @@ import java.util.List;
 public class Consulta {
 
     private LocalDate fecha;
-    private List<String> sintoma;
-    private List<String> diagnostico;
-    private List<String> receta;
+    private List<String> sintomas;
+    private List<String> diagnosticos;
+    private List<String> recetas;
     private Paciente paciente;
 
     public Consulta(LocalDate fecha, Paciente paciente) {
         this.fecha = fecha;
         this.paciente = paciente;
-        this.sintoma = new ArrayList<>();
-        this.diagnostico = new ArrayList<>();
-        this.receta = new ArrayList<>();
+        this.sintomas = new ArrayList<>();
+        this.diagnosticos = new ArrayList<>();
+        this.recetas = new ArrayList<>();
         paciente.addConsulta(this);
     }
 
-    public void addSintomas(String sintoma){this.sintoma.add(sintoma);}
+    public void addSintomas(String sintoma){this.sintomas.add(sintoma);}
 
-    public void removeSintomas(String sintoma){this.sintoma.remove(sintoma);}
+    public void removeSintomas(String sintoma){this.sintomas.remove(sintoma);}
 
-    public void addDiagnostico(String diagnostico){this.diagnostico.add(diagnostico);}
+    public void addDiagnosticos(String diagnostico){this.diagnosticos.add(diagnostico);}
 
-    public void removeDiagnostico(String diagnostico){this.diagnostico.remove(diagnostico);}
+    public void removeDiagnosticos(String diagnostico){this.diagnosticos.remove(diagnostico);}
 
-    public void addReceta(String receta){this.receta.add(receta);}
+    public void addRecetas(String receta){this.recetas.add(receta);}
 
-    public void removeReceta(String receta){this.receta.remove(receta);}
+    public void removeRecetas(String receta){this.recetas.remove(receta);}
 
-    public List<String> getSintoma() {
-        return sintoma;
+    public List<String> getSintomas() {
+        return sintomas;
     }
 
-    public List<String> getDiagnostico() {
-        return diagnostico;
+    public List<String> getDiagnosticos() {
+        return diagnosticos;
     }
 
-    public List<String> getReceta() {
-        return receta;
+    public List<String> getRecetas() {
+        return recetas;
     }
 
     @Override
