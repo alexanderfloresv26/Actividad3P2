@@ -10,15 +10,12 @@ public class Consulta {
     private List<String> sintomas;
     private List<String> diagnosticos;
     private List<String> recetas;
-    private Paciente paciente;
 
-    public Consulta(LocalDate fecha, Paciente paciente) {
+    public Consulta(LocalDate fecha) {
         this.fecha = fecha;
-        this.paciente = paciente;
         this.sintomas = new ArrayList<>();
         this.diagnosticos = new ArrayList<>();
         this.recetas = new ArrayList<>();
-        paciente.addConsulta(this);
     }
 
     public void addSintomas(String sintoma){this.sintomas.add(sintoma);}
@@ -33,23 +30,16 @@ public class Consulta {
 
     public void removeRecetas(String receta){this.recetas.remove(receta);}
 
-    public List<String> getSintomas() {
-        return sintomas;
-    }
+    public List<String> getSintomas() {return new ArrayList<>(sintomas);}
 
-    public List<String> getDiagnosticos() {
-        return diagnosticos;
-    }
+    public List<String> getDiagnosticos() {return new ArrayList<>(diagnosticos);}
 
-    public List<String> getRecetas() {
-        return recetas;
-    }
+    public List<String> getRecetas() {return new ArrayList<>(recetas);}
 
     @Override
     public String toString() {
         return "Consulta{" +
                 "Fecha=" + fecha +
-                ", Paciente=" + paciente.getNombre() +
                 '}';
     }
 }
